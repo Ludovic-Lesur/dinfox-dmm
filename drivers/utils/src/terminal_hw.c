@@ -12,7 +12,9 @@
 #endif
 #include "error.h"
 #include "error_base.h"
+#include "iwdg.h"
 #include "lmac.h"
+#include "lptim.h"
 #include "terminal.h"
 #include "terminal_instance.h"
 #include "types.h"
@@ -116,7 +118,7 @@ TERMINAL_status_t TERMINAL_HW_delay_milliseconds(uint8_t instance, uint32_t dela
     // Reload watchdog.
     IWDG_reload();
     // Perform delay.
-    lptim_status = LPTIM_delay_milliseconds(delay_ms, LPTIM_DELAY_MODE_STOP);
+    lptim_status = LPTIM_delay_milliseconds(delay_ms, LPTIM_DELAY_MODE_SLEEP);
     LPTIM_exit_error(TERMINAL_ERROR_BASE_DELAY);
 errors:
     return status;

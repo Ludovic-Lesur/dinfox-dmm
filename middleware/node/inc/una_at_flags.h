@@ -12,7 +12,6 @@
 #include "embedded_utils_flags.h"
 #endif
 #include "common_registers.h"
-#include "lptim.h"
 #include "terminal_instance.h"
 
 /*** UNA AT compilation flags ***/

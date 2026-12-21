@@ -86,7 +86,6 @@ target_sources(${PROJECT_NAME}
         middleware/hmi/src/hmi_uhfm.c
         middleware/hmi/src/hmi.c
         middleware/node/src/node.c
-        middleware/node/src/una_at_hw.c
         middleware/node/src/una_dmm.c
         middleware/power/src/power.c
         middleware/radio/src/radio_bcm.c

@@ -106,4 +106,20 @@ errors:
 }
 #endif
 
+/*******************************************************************/
+TERMINAL_status_t TERMINAL_HW_delay_milliseconds(uint8_t instance, uint32_t delay_ms) {
+    // Local variables.
+    TERMINAL_status_t status = TERMINAL_SUCCESS;
+    LPTIM_status_t lptim_status = LPTIM_SUCCESS;
+    // Unused parameter.
+    UNUSED(instance);
+    // Reload watchdog.
+    IWDG_reload();
+    // Perform delay.
+    lptim_status = LPTIM_delay_milliseconds(delay_ms, LPTIM_DELAY_MODE_STOP);
+    LPTIM_exit_error(TERMINAL_ERROR_BASE_DELAY);
+errors:
+    return status;
+}
+
 #endif /* EMBEDDED_UTILS_TERMINAL_DRIVER_DISABLE */
